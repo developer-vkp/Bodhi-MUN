@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E5E5] h-16 sm:h-[68px] flex items-center">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
         <div className="flex items-center justify-between">
           
           {/* Official Bodhi MUN Logo */}

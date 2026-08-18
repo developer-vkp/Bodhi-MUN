@@ -42,7 +42,7 @@ export const WhyBodhi: React.FC = () => {
 
   return (
     <section className="py-12 sm:py-16 bg-[#F8F8F8] border-b border-[#E5E5E5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
         
         {/* Section Header */}
         <div className="mb-8 sm:mb-10 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">

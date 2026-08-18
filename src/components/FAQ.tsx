@@ -17,7 +17,7 @@ export const FAQ: React.FC = () => {
 
   return (
     <section id="faq" className="py-12 sm:py-16 bg-white border-b border-[#E5E5E5]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-6xl mx-auto px-3 sm:px-6">
         
         {/* Section Header */}
         <div className="mb-6 sm:mb-8 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">
@@ -73,7 +73,7 @@ export const FAQ: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="pt-1.5 pb-3 text-xs sm:text-sm text-[#333333] font-medium leading-relaxed max-w-3xl">
+                  <div className="pt-1.5 pb-3 text-xs sm:text-sm text-[#333333] font-medium leading-relaxed max-w-4xl">
                     {faq.answer}
                   </div>
                 )}

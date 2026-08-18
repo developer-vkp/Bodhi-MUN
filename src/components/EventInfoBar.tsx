@@ -13,7 +13,7 @@ export const EventInfoBar: React.FC = () => {
 
   return (
     <section className="bg-[#F8F8F8] border-b border-[#E5E5E5] py-3.5 sm:py-4">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6">
           {fields.map((field, idx) => (
             <div

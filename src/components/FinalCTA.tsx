@@ -9,7 +9,7 @@ interface FinalCTAProps {
 export const FinalCTA: React.FC<FinalCTAProps> = ({ onOpenRegister }) => {
   return (
     <section className="relative py-14 sm:py-16 bg-white border-t-2 border-[#AD3824] border-b border-[#E5E5E5]">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+      <div className="w-full max-w-6xl mx-auto px-3 sm:px-6 text-center space-y-5">
         
         {/* Small Eyebrow */}
         <span className="text-[10px] sm:text-xs font-extrabold tracking-widest uppercase text-[#AD3824] block">

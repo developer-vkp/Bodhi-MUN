@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <footer className="bg-[#F8F8F8] text-[#333333] py-10 sm:py-12 border-t-2 border-[#AD3824] text-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 space-y-8">
         
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">

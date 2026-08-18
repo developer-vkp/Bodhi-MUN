@@ -11,9 +11,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onExploreCommittees 
 
   return (
     <section id="home" className="relative bg-white pt-5 sm:pt-6 pb-6 sm:pb-8 border-b border-[#E5E5E5] w-full flex flex-col justify-center">
-      <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
         
-        {/* 3:1 Aspect Ratio Hero Banner Container (1200 × 400 proportional) */}
+        {/* 3:1 Aspect Ratio Hero Banner Container */}
         <div className="w-full aspect-[3/1] border border-[#E5E5E5] bg-white flex items-center justify-center">
           <img
             src={bannerSrc}

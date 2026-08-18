@@ -4,7 +4,7 @@ import { EVENT_DATA } from '../data/event';
 export const About: React.FC = () => {
   return (
     <section id="about" className="py-12 sm:py-16 bg-white border-b border-[#E5E5E5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
         
         {/* Editorial Header */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
