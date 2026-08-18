@@ -15,6 +15,7 @@ import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/AdminDashboard';
 import { LogoIntro } from './components/LogoIntro';
+import { EditorialBreak } from './components/EditorialBreak';
 import { Committee } from './data/committees';
 
 export function App() {
@@ -120,6 +121,9 @@ export function App() {
         onClose={() => setSelectedCommittee(null)}
         onRegister={(code) => handleOpenRegister(code)}
       />
+
+      {/* Visual Editorial Break / Transition */}
+      <EditorialBreak />
 
       {/* Conference Journey Timeline */}
       <ConferenceJourney />

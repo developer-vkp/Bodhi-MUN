@@ -13,54 +13,83 @@ export const CommitteeGrid: React.FC<CommitteeGridProps> = ({
 }) => {
   const [filter, setFilter] = useState<'All' | 'Regional' | 'International' | 'Fictional' | 'Press'>('All');
 
-  const categories = ['All', 'Regional', 'International', 'Fictional', 'Press'] as const;
+  const categories = [
+    { id: 'All', label: 'ALL ARENAS', count: COMMITTEES.length },
+    { id: 'Regional', label: 'REGIONAL', count: COMMITTEES.filter(c => c.category === 'Regional').length },
+    { id: 'International', label: 'INTERNATIONAL', count: COMMITTEES.filter(c => c.category === 'International').length },
+    { id: 'Fictional', label: 'FICTIONAL', count: COMMITTEES.filter(c => c.category === 'Fictional').length },
+    { id: 'Press', label: 'PRESS CORPS', count: COMMITTEES.filter(c => c.category === 'Press').length },
+  ] as const;
 
   const filteredCommittees = filter === 'All'
     ? COMMITTEES
     : COMMITTEES.filter(c => c.category === filter);
 
   return (
-    <section id="committees" className="py-12 sm:py-16 bg-white border-b border-[#E5E5E5]">
-      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
+    <section id="committees" className="py-16 sm:py-20 bg-white border-b border-[#E5E5E5]">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Section Header */}
-        <div className="mb-6 sm:mb-8 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">
-          <div>
-            <span className="text-[10px] sm:text-xs font-extrabold text-[#AD3824] tracking-widest uppercase block mb-0.5">
-              CHOOSE YOUR ARENA
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#111111] uppercase tracking-tight leading-tight">
-              THE <span className="text-[#AD3824]">COMMITTEES</span>
-            </h2>
+        {/* Editorial Section Introduction */}
+        <div className="mb-12 border-b-2 border-[#AD3824] pb-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="w-8 h-0.5 bg-[#AD3824]" />
+                <span className="text-xs font-extrabold text-[#AD3824] tracking-widest uppercase">
+                  THE COMMITTEES
+                </span>
+              </div>
+
+              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111111] uppercase tracking-tight leading-none">
+                12 ARENAS. <br />
+                <span className="text-[#AD3824]">12 PERSPECTIVES.</span> <br />
+                ONE ROOM.
+              </h2>
+            </div>
+
+            <div className="max-w-md space-y-2 lg:text-right">
+              <p className="text-sm sm:text-base font-bold text-[#111111] uppercase tracking-wide">
+                Choose your arena. Research your position. Enter the debate.
+              </p>
+              <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
+                From high-stakes UN crisis chambers to regional legislative assemblies and immersive fictional universes.
+              </p>
+            </div>
           </div>
-          <p className="text-xs text-[#666666] font-bold uppercase tracking-wider">
-            12 SPECIALIZED COMMITTEES ACROSS REGIONAL, INTERNATIONAL & FICTIONAL ARENAS
-          </p>
         </div>
 
-        {/* Filter Navigation Bar */}
-        <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-[#E5E5E5] pb-3">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setFilter(cat)}
-              className={`px-4 py-1.5 text-xs font-extrabold tracking-wider uppercase transition-colors border ${
-                filter === cat
-                  ? 'bg-[#AD3824] text-white border-[#AD3824]'
-                  : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#AD3824] hover:text-[#AD3824]'
-              }`}
-            >
-              {cat} {cat !== 'All' ? 'COMMITTEES' : ''} ({cat === 'All' ? COMMITTEES.length : COMMITTEES.filter(c => c.category === cat).length})
-            </button>
-          ))}
+        {/* Clean Segmented Filter Navigation */}
+        <div className="flex flex-wrap items-center gap-2 mb-10 border-b border-[#E5E5E5] pb-4">
+          {categories.map((cat) => {
+            const isActive = filter === cat.id;
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setFilter(cat.id as any)}
+                className={`px-5 py-2.5 text-xs font-extrabold tracking-widest uppercase transition-all duration-200 border ${
+                  isActive
+                    ? 'bg-[#AD3824] text-white border-[#AD3824] shadow-sm -translate-y-0.5'
+                    : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#AD3824] hover:text-[#AD3824]'
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span className={`ml-2 px-1.5 py-0.2 text-[10px] font-bold ${
+                  isActive ? 'bg-white/20 text-white' : 'bg-[#F8F8F8] text-[#666666]'
+                }`}>
+                  {cat.count}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* Committee Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-          {filteredCommittees.map(committee => (
+        {/* Spacious 3-Column Desktop Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {filteredCommittees.map((committee, idx) => (
             <CommitteeCard
               key={committee.id}
               committee={committee}
+              index={idx}
               onSelect={onSelectCommittee}
               onRegister={onRegisterCommittee}
             />

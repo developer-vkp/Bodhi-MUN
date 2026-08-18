@@ -5,89 +5,106 @@ export const ConferenceJourney: React.FC = () => {
     {
       number: '01',
       title: 'REGISTER',
-      subtitle: 'APPLY ONLINE',
-      description: 'Select your preferred committees, complete delegate details, and secure your seat.',
+      subtitle: 'SELECT COMMITTEE',
+      description: 'Choose your committee preferences, fill your delegate profile, and submit your registration.',
     },
     {
       number: '02',
       title: 'PREPARE',
-      subtitle: 'STUDY GUIDES',
-      description: 'Access official backgrounders, position paper templates, and rules of procedure.',
+      subtitle: 'STUDY BACKGROUNDERS',
+      description: 'Examine official background guides, country profiles, and formulate your position papers.',
     },
     {
       number: '03',
       title: 'ARRIVE',
-      subtitle: 'OLOGY TECH SCHOOL',
-      description: 'Collect your delegate kit, badge, placard, and attend the Opening Ceremony.',
+      subtitle: 'DAY 01 OPENING',
+      description: 'Collect your delegate kit, badge, and official committee placard at Ology Tech School.',
     },
     {
       number: '04',
       title: 'DEBATE',
-      subtitle: 'COMMITTEE SESSIONS',
-      description: 'Deliver opening statements, engage in moderated caucuses, and defend positions.',
+      subtitle: 'MODERATED CAUCUS',
+      description: 'Deliver powerful opening statements, defend national policies, and challenge opposing blocs.',
     },
     {
       number: '05',
       title: 'NEGOTIATE',
-      subtitle: 'UNMODERATED CAUCUSES',
-      description: 'Form diplomatic blocs, author working papers, and draft multilateral resolutions.',
+      subtitle: 'UNMODERATED SESSIONS',
+      description: 'Engage in diplomatic back-channel negotiations, author working papers, and form coalitions.',
     },
     {
       number: '06',
       title: 'RESOLVE',
-      subtitle: 'VOTE & WIN AWARDS',
-      description: 'Vote on resolutions, solve crisis updates, and claim the ₹10,000 Top Delegate Prize.',
+      subtitle: 'PASS RESOLUTIONS',
+      description: 'Vote on landmark resolutions, tackle live crisis updates, and contest for the ₹10,000 cash prize.',
     },
   ];
 
   return (
-    <section id="conference" className="py-12 sm:py-16 bg-white border-b border-[#E5E5E5]">
-      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
+    <section id="conference" className="py-16 sm:py-20 bg-[#F8F8F8] border-b border-[#E5E5E5] relative overflow-hidden">
+      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="mb-8 sm:mb-10 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">
-          <div>
-            <span className="text-[10px] sm:text-xs font-extrabold text-[#AD3824] tracking-widest uppercase block mb-0.5">
-              THE DELEGATE ROADMAP
-            </span>
-            <h2 className="text-3xl sm:text-5xl font-black text-[#111111] uppercase tracking-tight leading-tight">
-              THE <span className="text-[#AD3824]">CONFERENCE</span>
+        <div className="mb-12 border-b-2 border-[#AD3824] pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-0.5 bg-[#AD3824]" />
+              <span className="text-xs font-extrabold text-[#AD3824] tracking-widest uppercase">
+                THE DELEGATE EXPERIENCE
+              </span>
+            </div>
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#111111] uppercase tracking-tight leading-none">
+              CONFERENCE <span className="text-[#AD3824]">JOURNEY</span>
             </h2>
           </div>
-          <p className="text-xs text-[#666666] font-bold uppercase tracking-wider">
-            FROM APPLICATION TO RESOLUTION — YOUR 6-STEP JOURNEY TO EXCELLENCE
+          <p className="text-xs sm:text-sm text-[#666666] font-bold uppercase tracking-wider max-w-md">
+            SIX DISTINCT PHASES FROM REGISTRATION TO DIPLOMATIC RESOLUTION
           </p>
         </div>
 
-        {/* Horizontal Sequence Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6 relative">
-          {steps.map((step, idx) => (
-            <div
-              key={idx}
-              className="border-t-2 border-[#AD3824] pt-3 flex flex-col justify-between space-y-3"
-            >
-              <div>
-                <span className="font-black text-2xl sm:text-3xl text-[#AD3824] block mb-1">
-                  {step.number}
-                </span>
+        {/* Immersive Connected Horizontal Timeline on Desktop */}
+        <div className="relative pt-4">
+          
+          {/* Connecting Red Accent Line behind nodes (Desktop only) */}
+          <div className="hidden lg:block absolute top-[42px] left-8 right-8 h-0.5 bg-[#E5E5E5] z-0">
+            <div className="h-full bg-[#AD3824] w-full" />
+          </div>
 
-                <h3 className="font-extrabold text-base sm:text-lg text-[#111111] uppercase tracking-tight">
-                  {step.title}
-                </h3>
-                <span className="text-[9px] sm:text-[10px] font-extrabold text-[#AD3824] uppercase tracking-widest block mb-1.5">
-                  {step.subtitle}
-                </span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 relative z-10">
+            {steps.map((step, idx) => (
+              <div
+                key={idx}
+                className="group bg-white border border-[#E5E5E5] hover:border-[#AD3824] p-6 flex flex-col justify-between transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-md cursor-default"
+              >
+                <div>
+                  {/* Step Node Marker */}
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="font-mono text-3xl sm:text-4xl font-extrabold text-[#AD3824] group-hover:scale-110 transition-transform">
+                      {step.number}
+                    </span>
+                    <span className="w-3 h-3 border-2 border-[#AD3824] bg-white group-hover:bg-[#AD3824] transition-colors" />
+                  </div>
 
-                <p className="text-xs text-[#333333] leading-relaxed font-medium">
-                  {step.description}
-                </p>
+                  <span className="text-[10px] font-extrabold text-[#AD3824] uppercase tracking-widest block mb-1">
+                    {step.subtitle}
+                  </span>
+
+                  <h3 className="text-xl font-black text-[#111111] uppercase tracking-tight mb-2 group-hover:text-[#AD3824] transition-colors">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-xs text-[#333333] leading-relaxed font-medium">
+                    {step.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-[#E5E5E5] flex items-center justify-between text-[10px] font-extrabold text-[#666666] uppercase">
+                  <span>STAGE 0{idx + 1}</span>
+                  <span className="text-[#AD3824] group-hover:translate-x-1 transition-transform">→</span>
+                </div>
               </div>
-
-              <div className="text-[10px] font-bold text-[#666666] uppercase tracking-wider">
-                STEP {step.number} / 06
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
       </div>
