@@ -1,0 +1,75 @@
+import React, { useState, useEffect, useRef } from 'react';
+
+export const LogoIntro: React.FC = () => {
+  const [isVisible, setIsVisible] = useState(true);
+  const [isFading, setIsFading] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    // Check for prefers-reduced-motion
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaQuery.matches) {
+      setIsFading(true);
+      const timer = setTimeout(() => setIsVisible(false), 300);
+      return () => clearTimeout(timer);
+    }
+
+    // Lock body scrolling during intro playback
+    document.body.style.overflow = 'hidden';
+
+    // Safety fallback timer to prevent being trapped if video stalls
+    const safetyTimeout = setTimeout(() => {
+      handleComplete();
+    }, 10000);
+
+    return () => {
+      clearTimeout(safetyTimeout);
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  const handleComplete = () => {
+    if (isFading || !isVisible) return;
+    setIsFading(true);
+
+    setTimeout(() => {
+      setIsVisible(false);
+      document.body.style.overflow = '';
+    }, 600); // 600ms elegant ease-out transition
+  };
+
+  const handleVideoEnded = () => {
+    // 150ms natural pause before beginning fade out
+    setTimeout(() => {
+      handleComplete();
+    }, 150);
+  };
+
+  const handleVideoError = () => {
+    // Immediate smooth fallback on video load error
+    handleComplete();
+  };
+
+  if (!isVisible) return null;
+
+  return (
+    <div
+      className={`fixed inset-0 w-screen h-screen bg-white z-[9999] flex items-center justify-center transition-opacity duration-600 ease-out ${
+        isFading ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
+      }`}
+      aria-hidden="true"
+    >
+      <video
+        ref={videoRef}
+        src="/videos/bodhi-mun-logo-intro.mp4"
+        autoPlay
+        muted
+        playsInline
+        preload="auto"
+        onEnded={handleVideoEnded}
+        onError={handleVideoError}
+        className="w-full h-full object-contain block bg-white"
+      />
+    </div>
+  );
+};

@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bodhi-red: #AD3824;
+  --white: #FFFFFF;
+  --black: #111111;
+  --text: #222222;
+  --muted: #666666;
+  --border: #E5E5E5;
+}
+
+@layer base {
+  * {
+    border-radius: 0 !important;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #111111;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: #111111;
+    letter-spacing: -0.02em;
+    font-weight: 800;
+  }
+}
+
+/* Custom Scrollbar - Sharp & Minimal */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FFFFFF;
+  border-left: 1px solid #E5E5E5;
+}
+::-webkit-scrollbar-thumb {
+  background: #AD3824;
+}
+
+/* Editorial Divider Lines */
+.editorial-rule-red {
+  height: 1px;
+  background-color: #AD3824;
+}
+
+.editorial-rule-grey {
+  height: 1px;
+  background-color: #E5E5E5;
+}
+
+/* Sharp Button Base */
+.btn-bodhi-red {
+  background-color: #AD3824;
+  color: #FFFFFF;
+  border: 1px solid #AD3824;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 200ms ease-in-out;
+}
+.btn-bodhi-red:hover {
+  background-color: #FFFFFF;
+  color: #AD3824;
+  border-color: #AD3824;
+}
+
+.btn-bodhi-outline {
+  background-color: #FFFFFF;
+  color: #111111;
+  border: 1px solid #111111;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: all 200ms ease-in-out;
+}
+.btn-bodhi-outline:hover {
+  background-color: #111111;
+  color: #FFFFFF;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
