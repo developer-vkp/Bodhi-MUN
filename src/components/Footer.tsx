@@ -6,6 +6,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+  const logoSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-logo.jpg`.replace('//', '/');
+
   const links = [
     { id: 'home', label: 'HOME' },
     { id: 'about', label: 'ABOUT' },
@@ -27,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
               <img
-                src="/images/brand/bodhi-mun-logo.jpg"
+                src={logoSrc}
                 alt="Bodhi MUN 2026 Official Logo"
                 className="h-10 sm:h-11 w-auto object-contain"
               />

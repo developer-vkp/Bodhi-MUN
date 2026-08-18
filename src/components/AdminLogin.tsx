@@ -8,6 +8,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess }) => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const logoSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-logo.jpg`.replace('//', '/');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +47,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess }) => {
         {/* Header with Official Logo */}
         <div className="border-b border-[#E5E5E5] pb-4 space-y-2 text-center">
           <img
-            src="/images/brand/bodhi-mun-logo.jpg"
+            src={logoSrc}
             alt="Bodhi MUN 2026 Official Logo"
             className="w-48 h-auto object-contain mx-auto mb-2"
           />

@@ -11,6 +11,8 @@ export const AdminDashboard: React.FC = () => {
   const [committeeFilter, setCommitteeFilter] = useState<string>('All');
   const [selectedRecord, setSelectedRecord] = useState<any | null>(null);
 
+  const logoSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-logo.jpg`.replace('//', '/');
+
   useEffect(() => {
     if (authToken) {
       fetchRegistrations();
@@ -171,7 +173,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-[#AD3824] pb-6">
           <div className="flex items-center gap-4">
             <img
-              src="/images/brand/bodhi-mun-logo.jpg"
+              src={logoSrc}
               alt="Bodhi MUN 2026 Official Logo"
               className="h-12 w-auto object-contain"
             />

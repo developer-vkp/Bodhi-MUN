@@ -12,6 +12,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigate,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const logoSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-logo.jpg`.replace('//', '/');
 
   const navLinks = [
     { id: 'home', label: 'HOME' },
@@ -39,7 +40,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 group text-left focus:outline-none"
           >
             <img
-              src="/images/brand/bodhi-mun-logo.jpg"
+              src={logoSrc}
               alt="Bodhi MUN 2026 Official Logo"
               className="h-9 sm:h-10 w-auto object-contain transition-transform group-hover:scale-[1.02]"
             />

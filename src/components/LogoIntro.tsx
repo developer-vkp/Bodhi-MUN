@@ -5,6 +5,8 @@ export const LogoIntro: React.FC = () => {
   const [isFading, setIsFading] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  const videoSrc = `${import.meta.env.BASE_URL}videos/bodhi-mun-logo-intro.mp4`.replace('//', '/');
+
   useEffect(() => {
     // Check for prefers-reduced-motion
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -61,7 +63,7 @@ export const LogoIntro: React.FC = () => {
     >
       <video
         ref={videoRef}
-        src="/videos/bodhi-mun-logo-intro.mp4"
+        src={videoSrc}
         autoPlay
         muted
         playsInline
