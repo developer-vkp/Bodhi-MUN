@@ -6,8 +6,6 @@ import { About } from './components/About';
 import { WhyBodhi } from './components/WhyBodhi';
 import { CommitteeGrid } from './components/CommitteeGrid';
 import { CommitteeDetailModal } from './components/CommitteeDetailModal';
-import { ConferenceJourney } from './components/ConferenceJourney';
-import { Schedule } from './components/Schedule';
 import { RegistrationForm } from './components/RegistrationForm';
 import { FAQ } from './components/FAQ';
 import { Contact } from './components/Contact';
@@ -124,12 +122,6 @@ export function App() {
 
       {/* Visual Editorial Break / Transition */}
       <EditorialBreak />
-
-      {/* Conference Journey Timeline */}
-      <ConferenceJourney />
-
-      {/* 2-Day Schedule */}
-      <Schedule />
 
       {/* 4-Step Registration Form */}
       <RegistrationForm initialCommittee={registerCommitteeCode} />

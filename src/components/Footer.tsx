@@ -12,8 +12,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
     { id: 'home', label: 'HOME' },
     { id: 'about', label: 'ABOUT' },
     { id: 'committees', label: 'COMMITTEES' },
-    { id: 'conference', label: 'CONFERENCE' },
-    { id: 'schedule', label: 'SCHEDULE' },
+    { id: 'register', label: 'REGISTER' },
     { id: 'faq', label: 'FAQS' },
     { id: 'contact', label: 'CONTACT' },
   ];
