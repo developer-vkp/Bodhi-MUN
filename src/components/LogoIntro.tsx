@@ -34,17 +34,18 @@ export const LogoIntro: React.FC = () => {
     if (isFading || !isVisible) return;
     setIsFading(true);
 
+    // Fade to homepage over 700ms
     setTimeout(() => {
       setIsVisible(false);
       document.body.style.overflow = '';
-    }, 600); // 600ms elegant ease-out transition
+    }, 700);
   };
 
   const handleVideoEnded = () => {
-    // 150ms natural pause before beginning fade out
+    // Short pause after onEnded to let the viewer register the completed logo animation
     setTimeout(() => {
       handleComplete();
-    }, 150);
+    }, 300);
   };
 
   const handleVideoError = () => {
@@ -56,9 +57,10 @@ export const LogoIntro: React.FC = () => {
 
   return (
     <div
-      className={`fixed inset-0 w-screen h-screen bg-white z-[9999] flex items-center justify-center transition-opacity duration-600 ease-out ${
+      className={`fixed inset-0 w-screen h-screen bg-white z-[9999] flex items-center justify-center transition-opacity duration-700 ease-out ${
         isFading ? 'opacity-0 pointer-events-none' : 'opacity-100 pointer-events-auto'
       }`}
+      style={{ transitionDuration: '700ms' }}
       aria-hidden="true"
     >
       <video
