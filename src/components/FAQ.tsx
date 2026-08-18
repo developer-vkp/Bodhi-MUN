@@ -16,11 +16,11 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="py-12 sm:py-16 bg-white border-b border-[#E5E5E5]">
-      <div className="w-full max-w-6xl mx-auto px-3 sm:px-6">
+    <section id="faq" className="py-16 sm:py-20 bg-white border-b border-[#E5E5E5]">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Section Header */}
-        <div className="mb-6 sm:mb-8 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">
+        <div className="mb-8 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">
           <div>
             <span className="text-[10px] sm:text-xs font-extrabold text-[#AD3824] tracking-widest uppercase block mb-0.5">
               QUESTIONS & ANSWERS
@@ -29,51 +29,65 @@ export const FAQ: React.FC = () => {
               FREQUENTLY ASKED <span className="text-[#AD3824]">QUESTIONS</span>
             </h2>
           </div>
-          <p className="text-xs text-[#666666] font-bold uppercase tracking-wider">
+          <p className="text-xs text-slate-600 font-bold uppercase tracking-wider">
             EVERYTHING YOU NEED TO KNOW ABOUT BODHI MUN 2026
           </p>
         </div>
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-6 border-b border-[#E5E5E5] pb-3">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                setActiveCategory(cat);
-                setOpenIndex(0);
-              }}
-              className={`px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider transition-colors border ${
-                activeCategory === cat
-                  ? 'bg-[#AD3824] text-white border-[#AD3824]'
-                  : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#AD3824]'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+        {/* Category Filters with Clear Borders */}
+        <div className="flex flex-wrap items-center gap-2 mb-8 border-b border-slate-200 pb-4">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setOpenIndex(0);
+                }}
+                className={`px-5 py-2 text-xs font-extrabold uppercase tracking-wider transition-all duration-200 border-2 ${
+                  isActive
+                    ? 'bg-[#AD3824] text-white border-[#AD3824] shadow-sm -translate-y-0.5'
+                    : 'bg-white text-slate-800 border-slate-200 hover:border-[#AD3824] hover:text-[#AD3824]'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Accordion List with Compact Separators */}
-        <div className="divide-y divide-[#E5E5E5] border-t border-b border-[#E5E5E5]">
+        {/* Distinct Card-Based Accordion List */}
+        <div className="space-y-3">
           {filteredFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
-              <div key={idx} className="py-2.5 sm:py-3">
+              <div
+                key={idx}
+                className={`border-2 transition-all duration-200 ${
+                  isOpen
+                    ? 'border-[#AD3824] bg-white shadow-md'
+                    : 'border-slate-200 bg-slate-50/50 hover:border-slate-400 hover:bg-white'
+                }`}
+              >
                 <button
                   onClick={() => toggleAccordion(idx)}
-                  className="w-full text-left flex items-center justify-between gap-4 focus:outline-none group py-1.5"
+                  className="w-full text-left flex items-center justify-between gap-4 p-4 sm:p-5 focus:outline-none group"
                 >
-                  <span className="font-extrabold text-sm sm:text-base text-[#111111] uppercase tracking-tight group-hover:text-[#AD3824] transition-colors">
+                  <span className="font-black text-sm sm:text-base text-[#111111] uppercase tracking-tight group-hover:text-[#AD3824] transition-colors">
                     {faq.question}
                   </span>
-                  <span className="font-mono text-lg font-bold text-[#AD3824] shrink-0">
+                  <span
+                    className={`font-mono text-xl font-bold transition-transform duration-200 ${
+                      isOpen ? 'text-[#AD3824] rotate-180' : 'text-slate-500'
+                    }`}
+                  >
                     {isOpen ? '—' : '+'}
                   </span>
                 </button>
 
                 {isOpen && (
-                  <div className="pt-1.5 pb-3 text-xs sm:text-sm text-[#333333] font-medium leading-relaxed max-w-4xl">
+                  <div className="px-4 sm:px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-700 font-medium leading-relaxed border-t border-slate-100">
                     {faq.answer}
                   </div>
                 )}
