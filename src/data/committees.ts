@@ -14,6 +14,7 @@ export interface Committee {
   keyDiscussionPoints: string[];
   delegateExpectations: string[];
   posterPath?: string;
+  backgroundPath?: string;
   themeStyle: 'terracotta' | 'crimson' | 'dark' | 'marvel' | 'wizarding';
 }
 
@@ -42,6 +43,7 @@ export const COMMITTEES: Committee[] = [
       "Strategic negotiation for coalition resolution building."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-07-30 at 1.44.09 PM.jpeg",
+    backgroundPath: "/images/refer/Commitee BGs/Tamil Nadu Political Parties Meet.jpg",
     themeStyle: "terracotta"
   },
   {

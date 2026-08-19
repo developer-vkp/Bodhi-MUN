@@ -21,6 +21,11 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
       className="group relative bg-white border-2 border-slate-200 hover:border-[#AD3824] p-6 sm:p-7 flex flex-col justify-between cursor-pointer transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl shadow-sm"
       style={{
         animationDelay: `${index * 50}ms`,
+        ...(committee.backgroundPath ? {
+          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)), url("${committee.backgroundPath}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        } : {})
       }}
     >
       {/* Top Bodhi Red Accent Line that animates on hover */}
