@@ -22,9 +22,10 @@ export const CommitteeCard: React.FC<CommitteeCardProps> = ({
       style={{
         animationDelay: `${index * 50}ms`,
         ...(committee.backgroundPath ? {
-          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)), url("${committee.backgroundPath}")`,
+          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.15)), url("${committee.backgroundPath}")`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
         } : {})
       }}
     >
