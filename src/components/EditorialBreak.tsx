@@ -10,7 +10,7 @@ export const EditorialBreak: React.FC = () => {
         </span>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+      <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-6">
         <div className="max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center gap-3">
             <span className="w-12 h-px bg-[#AD3824]" />

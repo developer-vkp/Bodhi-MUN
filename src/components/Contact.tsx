@@ -4,7 +4,7 @@ import { EVENT_DATA } from '../data/event';
 export const Contact: React.FC = () => {
   return (
     <section id="contact" className="py-16 sm:py-20 bg-slate-50/50 border-b border-[#E5E5E5]">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-6">
         
         {/* Section Header */}
         <div className="mb-10 border-b-2 border-[#AD3824] pb-4 flex flex-col md:flex-row md:items-end justify-between gap-2 sm:gap-4">

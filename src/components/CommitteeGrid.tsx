@@ -27,7 +27,7 @@ export const CommitteeGrid: React.FC<CommitteeGridProps> = ({
 
   return (
     <section id="committees" className="py-16 sm:py-20 bg-white border-b border-[#E5E5E5]">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-6">
         
         {/* Editorial Section Introduction */}
         <div className="mb-12 border-b-2 border-[#AD3824] pb-8">
@@ -40,7 +40,7 @@ export const CommitteeGrid: React.FC<CommitteeGridProps> = ({
                 </span>
               </div>
 
-              <h2 className="text-4xl sm:text-6xl lg:text-7xl font-black text-[#111111] uppercase tracking-tight leading-none">
+              <h2 className="text-[34px] sm:text-[42px] md:text-6xl lg:text-7xl font-black text-[#111111] uppercase tracking-tight leading-[1.1] md:leading-none break-words">
                 12 ARENAS. <br />
                 <span className="text-[#AD3824]">12 PERSPECTIVES.</span> <br />
                 ONE ROOM.
@@ -49,31 +49,32 @@ export const CommitteeGrid: React.FC<CommitteeGridProps> = ({
 
             <div className="max-w-md space-y-2 lg:text-right">
               <p className="text-sm sm:text-base font-bold text-[#111111] uppercase tracking-wide">
-                Choose your arena. Research your position. Enter the debate.
+                CHOOSE YOUR AREA. RESEARCH YOUR POSITION.{' '}
+                <span className="text-[#AD3824] font-black">ENTER THE DEBATE.</span>
               </p>
-              <p className="text-xs sm:text-sm text-[#666666] leading-relaxed">
+              <p className="text-[13px] sm:text-sm text-[#666666] leading-relaxed">
                 From high-stakes UN crisis chambers to regional legislative assemblies and immersive fictional universes.
               </p>
             </div>
           </div>
         </div>
 
-        {/* Clean Segmented Filter Navigation */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 border-b border-[#E5E5E5] pb-4">
+        {/* Clean Segmented Filter Navigation - Horizontally scrollable on mobile */}
+        <div className="flex overflow-x-auto items-center gap-2 mb-8 md:mb-10 pb-2 md:pb-4 snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {categories.map((cat) => {
             const isActive = filter === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setFilter(cat.id as any)}
-                className={`px-5 py-2.5 text-xs font-extrabold tracking-widest uppercase transition-all duration-200 border ${
+                className={`snap-start flex-shrink-0 whitespace-nowrap px-5 py-2.5 text-[11px] md:text-xs font-extrabold tracking-widest uppercase transition-all duration-200 border active:scale-[0.98] md:active:scale-100 ${
                   isActive
-                    ? 'bg-[#AD3824] text-white border-[#AD3824] shadow-sm -translate-y-0.5'
+                    ? 'bg-[#AD3824] text-white border-[#AD3824] shadow-sm md:-translate-y-0.5'
                     : 'bg-white text-[#111111] border-[#E5E5E5] hover:border-[#AD3824] hover:text-[#AD3824]'
                 }`}
               >
                 <span>{cat.label}</span>
-                <span className={`ml-2 px-1.5 py-0.2 text-[10px] font-bold ${
+                <span className={`ml-2 px-1.5 py-0.5 text-[10px] font-bold ${
                   isActive ? 'bg-white/20 text-white' : 'bg-[#F8F8F8] text-[#666666]'
                 }`}>
                   {cat.count}

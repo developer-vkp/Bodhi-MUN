@@ -10,6 +10,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onNavigate,
+  onOpenRegister,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const logoSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-logo.jpg`.replace('//', '/');
@@ -29,8 +30,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E5E5] h-16 sm:h-[68px] flex items-center">
-      <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6">
+    <header className="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E5E5E5] h-16 sm:h-[68px] flex items-center">
+      <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-6">
         <div className="flex items-center justify-between">
           
           {/* Official Bodhi MUN Logo */}
@@ -56,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   className={`text-xs font-extrabold tracking-wider transition-colors uppercase ${
                     isActive
                       ? 'text-[#AD3824] border-b-2 border-[#AD3824] pb-0.5'
-                      : 'text-[#333333] hover:text-[#AD3824]'
+                      : 'text-[#111111] hover:text-[#AD3824]'
                   }`}
                 >
                   {link.label}
@@ -65,8 +66,16 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Mobile Menu Trigger */}
-          <div className="flex md:hidden items-center">
+          {/* Mobile Actions */}
+          <div className="flex md:hidden items-center gap-3">
+            {onOpenRegister && (
+              <button
+                onClick={onOpenRegister}
+                className="px-3 py-1.5 text-[10px] font-bold tracking-wider uppercase bg-[#AD3824] text-white border border-[#AD3824] active:scale-95 transition-transform"
+              >
+                REGISTER
+              </button>
+            )}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-1.5 text-[#111111] focus:outline-none"

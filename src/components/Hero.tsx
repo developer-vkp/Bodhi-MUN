@@ -7,18 +7,18 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenRegister, onExploreCommittees }) => {
-  const bannerSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-hero-banner.png`.replace('//', '/');
+  const bannerSrc = `${import.meta.env.BASE_URL}images/brand/bodhi-mun-hero-banner-new.jpg`.replace('//', '/');
 
   return (
     <section id="home" className="relative bg-white pt-6 pb-8 border-b border-[#E5E5E5] w-full flex flex-col justify-center">
-      <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1440px] mx-auto px-4 lg:px-6">
         
-        {/* 3:1 Aspect Ratio Hero Banner Container with High-Contrast Border */}
-        <div className="w-full aspect-[3/1] border-2 border-slate-300 shadow-sm bg-white flex items-center justify-center overflow-hidden">
+        {/* Hero Banner Container */}
+        <div className="w-full border-2 border-slate-300 shadow-sm bg-white flex items-center justify-center overflow-hidden">
           <img
             src={bannerSrc}
             alt="Bodhi MUN 2026 — Discuss. Debate. Drive Change."
-            className="w-full h-full object-contain block"
+            className="w-full h-auto block"
           />
         </div>
 

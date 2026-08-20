@@ -70,6 +70,7 @@ export const COMMITTEES: Committee[] = [
       "Formulating comprehensive consensus papers."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (1).jpeg",
+    backgroundPath: "/images/Commitee BG/AIPPM-100.jpg.jpeg",
     themeStyle: "terracotta"
   },
   {
@@ -97,6 +98,7 @@ export const COMMITTEES: Committee[] = [
       "Drafting action-oriented UN resolutions with clear enforcement mechanisms."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (4).jpeg",
+    backgroundPath: "/images/Commitee BG/UNHRC-100.jpg.jpeg",
     themeStyle: "crimson"
   },
   {
@@ -123,6 +125,7 @@ export const COMMITTEES: Committee[] = [
       "Collaborative multilateral framework building."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (3).jpeg",
+    backgroundPath: "/images/Commitee BG/WHO-100.jpg.jpeg",
     themeStyle: "crimson"
   },
   {
@@ -149,6 +152,7 @@ export const COMMITTEES: Committee[] = [
       "Crafting inclusive resolutions targeting systemic social vulnerabilities."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (2).jpeg",
+    backgroundPath: "/images/Commitee BG/SOCHUM-100.jpg.jpeg",
     themeStyle: "crimson"
   },
   {
@@ -175,6 +179,7 @@ export const COMMITTEES: Committee[] = [
       "High-stakes tactical diplomacy."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (7).jpeg",
+    backgroundPath: "/images/Commitee BG/UNSC-100.jpg.jpeg",
     themeStyle: "dark"
   },
   {
@@ -201,6 +206,7 @@ export const COMMITTEES: Committee[] = [
       "Balancing industrial nation priorities with Global South requirements."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (6).jpeg",
+    backgroundPath: "/images/Commitee BG/ECOSOC-100.jpg.jpeg",
     themeStyle: "dark"
   },
   {
@@ -227,6 +233,7 @@ export const COMMITTEES: Committee[] = [
       "Constructive policy proposals for national legislative implementation."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM.jpeg",
+    backgroundPath: "/images/Commitee BG/UNCSW-100.jpg.jpeg",
     themeStyle: "terracotta"
   },
   {
@@ -253,6 +260,7 @@ export const COMMITTEES: Committee[] = [
       "Strategic multilateral law enforcement cooperation."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM (5).jpeg",
+    backgroundPath: "/images/Commitee BG/UNODC-100.jpg.jpeg",
     themeStyle: "crimson"
   },
   {
@@ -279,6 +287,7 @@ export const COMMITTEES: Committee[] = [
       "Collaborative resolution writing for magical legislation."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM.jpeg",
+    backgroundPath: "/images/Commitee BG/Harry Pottor-100.jpg.jpeg",
     themeStyle: "wizarding"
   },
   {
@@ -305,6 +314,7 @@ export const COMMITTEES: Committee[] = [
       "Drafting planetary security protocols."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM.jpeg",
+    backgroundPath: "/images/Commitee BG/Marvel-100.jpg.jpeg",
     themeStyle: "marvel"
   },
   {
@@ -331,6 +341,7 @@ export const COMMITTEES: Committee[] = [
       "Submitting a final news portfolio for evaluation."
     ],
     posterPath: "/images/refer/Commitee details/WhatsApp Image 2026-08-05 at 3.48.12 PM.jpeg",
+    backgroundPath: "/images/Commitee BG/International Press-100.jpg.jpeg",
     themeStyle: "dark"
   }
 ];
